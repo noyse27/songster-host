@@ -89,6 +89,15 @@ adb install -r .\dist\adolar-host-0.1.0-beta-debug.apk
 Mit der Menue-Taste kommt man jederzeit zur Spielauswahl zurueck. Die App
 speichert die Songster- und bloeki-Server-URL getrennt.
 
+### Partymodus
+
+Auf einem Server mit Partymodus erscheint nach dem Koppeln **Neue Party
+starten**. Die App zeigt den Beitritts-QR und einen Kurzcode. Gäste brauchen
+kein Konto und tippen ihre Antworten auf dem eigenen Handy. Wer ein Konto
+hat, kann sich über die Beitrittsseite anmelden. Die Fernbedienung steuert
+Partiestart, jede weitere Runde und den Wechsel zurück in die Party-Lobby.
+Dasselbe funktioniert im Browser unter `/host`.
+
 ## Status
 
 `0.1.0-beta` ist eine bewusst duenne Host-Shell:

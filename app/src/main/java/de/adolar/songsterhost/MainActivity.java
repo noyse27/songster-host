@@ -199,6 +199,7 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient());
         webView.setWebChromeClient(new WebChromeClient());
         setContentView(BuildConfig.DEMO_MODE ? withDemoBadge(webView) : webView);
+        webView.requestFocus();
         webView.loadUrl(serverUrl + "/host-app");
     }
 
