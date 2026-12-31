@@ -30,6 +30,22 @@ public class MainActivity extends Activity {
 
     private SharedPreferences prefs;
     private WebView webView;
+    private boolean bloekiFullscreen;
+
+    private void updateFullscreen(boolean active) {
+        if (!active && !bloekiFullscreen) return;
+        bloekiFullscreen = active;
+        getWindow().getDecorView().setSystemUiVisibility(active
+            ? View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
+              | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+              | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+            : View.SYSTEM_UI_FLAG_VISIBLE);
+    }
+
+    @Override public void onWindowFocusChanged(boolean focused) {
+        super.onWindowFocusChanged(focused);
+        if (focused && bloekiFullscreen) updateFullscreen(true);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -90,6 +106,7 @@ public class MainActivity extends Activity {
     }
 
     private void showGamePicker() {
+        updateFullscreen(false);
         webView = null;
         LinearLayout root = createRoot();
 
@@ -128,14 +145,14 @@ public class MainActivity extends Activity {
             // Demo builds never read/write a server URL - the whole point is
             // that a demo device can't be pointed at an arbitrary (or a real
             // production) server. See docs/demo.md.
-            showHostApp(demoServerUrl(game));
+            showHostApp(game, demoServerUrl(game));
             return;
         }
         String serverUrl = prefs.getString(serverUrlKey(game), "");
         if (serverUrl == null || serverUrl.trim().isEmpty()) {
             showSetup(game, "");
         } else {
-            showHostApp(serverUrl);
+            showHostApp(game, serverUrl);
         }
     }
 
@@ -144,6 +161,7 @@ public class MainActivity extends Activity {
     }
 
     private void showSetup(String game, String initialUrl) {
+        updateFullscreen(false);
         webView = null;
         LinearLayout root = createRoot();
 
@@ -170,7 +188,7 @@ public class MainActivity extends Activity {
             String normalized = normalizeServerUrl(input.getText().toString());
             if (!normalized.isEmpty()) {
                 prefs.edit().putString(serverUrlKey(game), normalized).apply();
-                showHostApp(normalized);
+                showHostApp(game, normalized);
             }
         });
         root.addView(connect);
@@ -183,7 +201,8 @@ public class MainActivity extends Activity {
         input.requestFocus();
     }
 
-    private void showHostApp(String serverUrl) {
+    private void showHostApp(String game, String serverUrl) {
+        updateFullscreen(GAME_BLOEKI.equals(game));
         webView = new WebView(this);
         webView.setBackgroundColor(Color.BLACK);
         webView.setFocusable(true);
